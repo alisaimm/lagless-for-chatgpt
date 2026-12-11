@@ -1,0 +1,36 @@
+/* Keep scroll anchoring enabled without applying `contain: layout` to
+   [data-thread-reading], which also wraps the floating composer slot. */
+html[data-sgpt-active="1"] [data-thread-reading] {
+  overflow-anchor: auto !important;
+}
+
+/* Seal the message feed wrapper (excluding the composer) and each response
+   container behind layout/style containment so typing stays isolated. */
+html[data-sgpt-active="1"] [data-sgpt-feed="1"] {
+  contain: layout style !important;
+}
+
+/* Isolate inner composer textbox layout work while typing. */
+html[data-sgpt-active="1"] [data-composer-input-layout] {
+  contain: layout style !important;
+}
+
+/* Normalization pass so margin collapsing matches skipped/warm boxes exactly. */
+html[data-sgpt-active="1"] [data-sgpt-cv="pre"] {
+  contain: layout style !important;
+}
+
+/* Optional idle-warmed band around the viewport. Keeping `auto` intrinsic size
+   lets Chromium refresh the last remembered size if a block grows while live. */
+html[data-sgpt-active="1"] [data-sgpt-cv="warm"] {
+  content-visibility: visible !important;
+  contain: layout style !important;
+  contain-intrinsic-block-size: auto var(--sgpt-h) !important;
+}
+
+/* Measured off-screen skipping while keeping native Ctrl+F, selection, and
+   accessibility completely intact. */
+html[data-sgpt-active="1"] [data-sgpt-cv="skip"] {
+  content-visibility: auto !important;
+  contain-intrinsic-block-size: auto var(--sgpt-h) !important;
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lagless for ChatGPT</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header">
+        <div class="brand">
+          <span class="title">Lagless</span>
+          <span id="status" class="status" data-tone="idle">Checking…</span>
+        </div>
+        <label class="switch" aria-label="Enable Lagless for ChatGPT">
+          <input id="enabledToggle" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="stats" aria-label="Thread statistics">
+        <div class="stat">
+          <span id="primaryLabel" class="stat-label">Locked blocks</span>
+          <span id="skippedBlocks" class="stat-value">—</span>
+          <span id="skippedSub" class="stat-sub">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Render buffer</span>
+          <span id="warmBlocks" class="stat-value">—</span>
+          <span id="warmSub" class="stat-sub">—</span>
+        </div>
+      </section>
+
+      <section class="control">
+        <div class="control-head">
+          <span class="control-label">Idle render buffer</span>
+          <span id="bufferValue" class="control-hint">Auto</span>
+        </div>
+        <div class="presets" role="group" aria-label="Idle render buffer presets">
+          <button type="button" class="preset" data-preset="tight">Tight</button>
+          <button type="button" class="preset" data-preset="balanced">Medium</button>
+          <button type="button" class="preset" data-preset="wide">Large</button>
+        </div>
+        <p class="note">
+          Tight uses zero scroll observers for lowest lag. Medium and Large pre-render extra screens only while idle.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <button id="remeasureBtn" type="button" class="action-btn">Re-measure heights</button>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
