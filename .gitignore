@@ -1,0 +1,9 @@
+# Release artifacts & private signing keys
+dist/
+*.zip
+*.crx
+*.pem
+
+# OS metadata
+.DS_Store
+Thumbs.db
